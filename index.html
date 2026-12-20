@@ -324,6 +324,45 @@ footer img{width:220px;height:auto;margin:0 auto 18px;opacity:.9}
 
 /* below-the-fold sections are laid out (and their art fetched) only as they approach the screen */
 #kids,#gallery,#story,footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+
+/* ---------- BIBLE DIVE special corner ---------- */
+.bd .sea{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px) clamp(30px,4vw,50px);
+  background:radial-gradient(120% 80% at 50% -10%,#2b6ea8 0%,#123a68 38%,#0a1d3a 70%,#07132a 100%);border:1px solid rgba(140,220,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.bd .sea::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;opacity:.55;
+  background:repeating-conic-gradient(from 180deg at 50% -8%,rgba(160,230,255,.16) 0deg 4deg,transparent 4deg 13deg);mask:linear-gradient(#000,transparent 75%);-webkit-mask:linear-gradient(#000,transparent 75%)}
+.bd .bub{position:absolute;bottom:-20px;border:2px solid rgba(160,230,255,.55);border-radius:50%;animation:bdUp linear infinite;pointer-events:none}
+@keyframes bdUp{to{transform:translateY(-900px)}}
+.bd .eyebrow{color:#9fdcf5;justify-content:center}
+.bd-logo{display:block;width:min(340px,70%);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+.bd-lead{position:relative;text-align:center;color:#e6f6ff;font-size:clamp(14px,1.6vw,17px);line-height:1.9;letter-spacing:.06em;margin:0 auto clamp(24px,3vw,38px);max-width:40em}
+.bd-ep{position:relative;display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+.bd-player{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 3px rgba(255,214,90,.65)}
+.bd-player img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.bd-player:hover img{transform:scale(1.03)}
+.bd-player .pl{position:absolute;left:50%;top:44%;width:84px;height:84px;translate:-50% -50%;border-radius:50%;background:rgba(10,30,60,.72);border:3px solid #ffd65a;box-shadow:0 0 30px rgba(120,220,255,.6)}
+.bd-player .pl::after{content:"";position:absolute;left:34px;top:24px;border-left:26px solid #ffd65a;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.bd-player .tag{position:absolute;left:14px;top:12px;font:800 13px/1 var(--display,sans-serif);letter-spacing:.12em;color:#07132a;background:#ffd65a;border-radius:99px;padding:6px 12px}
+.bd-player .dur{position:absolute;right:12px;top:10px;font-size:13px;color:#fff;background:rgba(0,0,0,.7);border-radius:6px;padding:3px 8px}
+.bd-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bd-info{position:relative;color:#e6f6ff}
+.bd-no{display:inline-block;font:800 14px/1 sans-serif;letter-spacing:.2em;color:#ffd65a;margin-bottom:6px}
+.bd-info h3{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:.04em;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;margin:0 0 12px;color:#fff}
+.bd-info p{font-size:14px;line-height:1.9;margin:0 0 16px;color:#cfe9f7}
+.bd-cast{display:flex;gap:18px;margin:0 0 18px}
+.bd-cast figure{margin:0;display:flex;align-items:center;gap:10px}
+.bd-cast img{width:56px;height:auto;flex:none}
+.bd-cast small{white-space:nowrap}
+.bd-cast b{display:block;font-size:16px;color:#fff;letter-spacing:.06em}
+.bd-cast small{font-size:12px;color:#9fdcf5}
+.bd-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bd-btn{font:700 14px/1 sans-serif;letter-spacing:.08em;padding:12px 20px;border-radius:99px;border:2px solid #ffd65a;color:#07132a;background:#ffd65a;cursor:pointer;text-decoration:none}
+.bd-btn.ghost{background:transparent;color:#ffd65a}
+.bd-note{font-size:12px!important;color:#9fdcf5!important;margin:10px 0 0!important}
+.bd-ch{position:relative;list-style:none;margin:clamp(26px,3.5vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bd-ch li{display:flex;gap:10px;align-items:baseline;background:rgba(255,255,255,.07);border:1px solid rgba(160,230,255,.18);border-radius:12px;padding:10px 12px;font-size:13px;color:#e6f6ff;cursor:default}
+.bd-ch li.go{cursor:pointer}.bd-ch li.go:hover{background:rgba(255,214,90,.16)}
+.bd-ch time{font:700 12px/1 monospace;color:#ffd65a;flex:none}
+@media (max-width:860px){.bd-ep{grid-template-columns:1fr}.bd-ch{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -331,7 +370,7 @@ footer img{width:220px;height:auto;margin:0 auto 18px;opacity:.9}
 <header class="top" id="top">
   <a class="mark" href="#home">ダビデの世界<small>THE WORLD OF DAVID</small></a>
   <nav aria-label="サイト内">
-    <a href="#movies">ムービー</a><a href="#play">あそぶ</a><a href="#kids">キッズ</a><a href="#gallery">ギャラリー</a><a href="#story">制作者の想い</a>
+    <a href="#movies">ムービー</a><a href="#play">あそぶ</a><a href="#kids">キッズ</a><a href="#bibledive">バイブルダイブ</a><a href="#gallery">ギャラリー</a><a href="#story">制作者の想い</a>
   </nav>
   <a class="play-mini" href="game/">ゲームをはじめる</a>
 </header>
@@ -402,6 +441,39 @@ footer img{width:220px;height:auto;margin:0 auto 18px;opacity:.9}
         </div>
         <div class="go"><a href="game/">あそんでみる！</a><small>パソコン・タブレットの ブラウザで あそべます</small></div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="blk bd" id="bibledive">
+    <div class="sea" id="bdsea">
+      <p class="eyebrow">SPECIAL ・ 特設コーナー</p>
+      <img class="bd-logo" src="img/bd_logo.webp" alt="BIBLE DIVE バイブルダイブ" width="640" height="640" loading="lazy">
+      <p class="bd-lead">聖書の世界に、ダイブしよう。<br>ゲームや会話で、聖書の物語をたのしく深掘りする番組「バイブルダイブ」。<br>第1回は、このゲーム「ダビデの世界」を、作った本人と歩きました。</p>
+      <div class="bd-ep">
+        <button class="bd-player" id="bdplay" type="button" aria-label="バイブルダイブ 第1回を見る"><img src="img/bd_ep01.jpg" alt="" loading="lazy" width="1280" height="720"><span class="pl"></span><span class="dur" id="bddur">予告 1:33</span></button>
+        <div class="bd-info">
+          <span class="bd-no">#01</span>
+          <h3>ダビデの世界を歩いてみた</h3>
+          <p>ゲームを作ったYamaと、いっしょに歩くラック。羊を集めて、兄さんたちにパンを届けて、いよいよ巨人ゴリアテと決戦！ …のはずが、まさかの結末に!?</p>
+          <div class="bd-cast">
+            <figure><img src="img/bd_yama.webp" alt="" width="230" height="262" loading="lazy"><figcaption><b>Yama</b><small>ゲームを作った人</small></figcaption></figure>
+            <figure><img src="img/bd_rack.webp" alt="" width="230" height="262" loading="lazy"><figcaption><b>ラック</b><small>いっしょに歩く人</small></figcaption></figure>
+          </div>
+          <div class="bd-btns"><button class="bd-btn" id="bdmain" type="button">▶ 本編を見る</button><button class="bd-btn ghost" id="bdpv" type="button">予告を見る（1:33）</button></div>
+          <p class="bd-note" id="bdnote">本編（15分）はYouTubeで公開予定です。いまは予告を見られます。</p>
+        </div>
+      </div>
+      <ol class="bd-ch" id="bdch">
+        <li data-t="0"><time>0:00</time>オープニング</li>
+        <li data-t="36"><time>0:36</time>① はじまりはベツレヘム</li>
+        <li data-t="156"><time>2:36</time>② にげた羊をつれもどせ</li>
+        <li data-t="282"><time>4:42</time>③ イスラエルの陣営へ</li>
+        <li data-t="392"><time>6:32</time>④ なめらかな石を5つ</li>
+        <li data-t="463"><time>7:43</time>⑤ 決戦！VS ゴリアテ</li>
+        <li data-t="704"><time>11:44</time>⑥ まさかの結末</li>
+        <li data-t="773"><time>12:53</time>⑦ アフタートーク</li>
+      </ol>
     </div>
   </section>
 
@@ -580,6 +652,21 @@ boat:`<path d="M10 82q20 8 40 0t40 0" stroke="#3b82f6" stroke-width="5" fill="no
   nx.textContent=qi<KQ.length-1?'つぎの もんだい ▶':'もういちど あそぶ ↺';nx.classList.add('show');
   if(qi===KQ.length-1)ans.innerHTML+=`<small>${KQ.length}もん ちゅう ${score}もん せいかい！</small>`}
  nx.onclick=()=>{if(qi<KQ.length-1)qi++;else{qi=0;score=0}showQ()};showQ();}
+
+/* ---------- BIBLE DIVE ---------- */
+(()=>{
+  const YT='';   // YouTube の動画ID（例: https://youtu.be/XXXX の XXXX）を入れると本編が埋め込まれる
+  const pl=document.getElementById('bdplay'),main=document.getElementById('bdmain'),note=document.getElementById('bdnote'),dur=document.getElementById('bddur');
+  const pv=()=>openVideo({thumb:'img/bd_ep01.jpg',full:'v/bd01_pv.mp4',title:'バイブルダイブ #01 ダビデの世界を歩いてみた（予告）'});
+  const embed=t=>{pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0&playsinline=1&start=${t|0}" title="バイブルダイブ #01" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.onclick=null;pl.scrollIntoView({behavior:'smooth',block:'center'})};
+  document.getElementById('bdpv').onclick=pv;
+  if(YT){dur.textContent='15:14';note.textContent='チャプターを押すと、その場面から再生できます。';pl.onclick=()=>embed(0);main.onclick=()=>embed(0);
+    document.querySelectorAll('#bdch li').forEach(li=>{li.classList.add('go');li.onclick=()=>embed(+li.dataset.t)})}
+  else{pl.onclick=pv;main.onclick=pv;main.textContent='▶ 予告を見る';document.getElementById('bdpv').hidden=true}
+  const sea=document.getElementById('bdsea');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) for(let k=0;k<14;k++){const b=document.createElement('i');b.className='bub';const r=6+Math.random()*14;
+    b.style.cssText=`left:${Math.random()*100}%;width:${r}px;height:${r}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*15}s;opacity:${.3+Math.random()*.5}`;sea.prepend(b)}
+})();
 </script>
 </body>
 </html>
